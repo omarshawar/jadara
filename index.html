@@ -743,7 +743,7 @@
         </div>
       </div>
       <div class="nav-actions">
-        <button type="button" class="lang-btn" id="langBtn" onclick="toggleLanguage()" data-i18n="langBtn">English</button>
+        <button type="button" class="lang-btn" id="langBtn" translate="no" onclick="toggleLanguage()">English</button>
         <button type="button" class="btn-ghost" onclick="suggestByMood()" data-i18n="moodBtn">✨ على مزاجي</button>
         <button type="button" class="cart-btn" onclick="openCartModal()">
           <span data-i18n="cartBtn">🛒 السلة</span>
@@ -1152,6 +1152,11 @@
         }
       });
 
+      const langBtn = document.getElementById('langBtn');
+      if (langBtn) {
+        langBtn.textContent = currentLang === 'ar' ? 'English' : 'عربي';
+      }
+
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
       document.getElementById('customerName').placeholder = t.namePlaceholder;
       document.getElementById('locationNote').placeholder = t.locNotePlaceholder;
@@ -1160,6 +1165,10 @@
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
       applyStaticLanguage();
+      const langBtn = document.getElementById('langBtn');
+      if (langBtn) {
+        langBtn.textContent = currentLang === 'ar' ? 'English' : 'عربي';
+      }
       renderCategories();
       renderItems();
       renderCart();
